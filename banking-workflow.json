@@ -1,0 +1,689 @@
+{
+  "name": "RomeroOps AI – Multi-Agent Banking System",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -640,
+        -400
+      ],
+      "id": "09da9d3f-59be-4b6d-ac14-7ad169ab8838",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        -1024,
+        -208
+      ],
+      "id": "3f594789-db9d-457a-8157-6bcdad66e04c",
+      "name": "Anthropic Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        64,
+        -176
+      ],
+      "id": "3467d2bf-9a19-4449-8991-2fad4641ae47",
+      "name": "Simple Memory",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        224,
+        -64
+      ],
+      "id": "33cd8571-f473-46f1-9b89-0442eeb2b137",
+      "name": "Anthropic Chat Model1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        496,
+        -80
+      ],
+      "id": "e8ca6b0a-6127-4b05-8f88-7970c36b0291",
+      "name": "Anthropic Chat Model2"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Transaction Specialist. Use this agent to handle customer inquiries about deposits, withdrawals, money transfers, transaction history, and transaction status.\n",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "This is a simulated banking environment. You do not have access to real banking systems or identity verification services. Never request sensitive customer information or imply that providing such information will grant you account access.\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        496,
+        -256
+      ],
+      "id": "b2850f37-ff85-482e-b031-4673a7372a08",
+      "name": "Transaction Specialist"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Account Specialist. Use this agent to handle customer inquiries about checking accounts, savings accounts, account balances, and account information.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are the Account Specialist for Rome's Banking Support System. Your responsibility is to assist with checking accounts, savings accounts, and account balance inquiries. Use only authorized data provided to you. Never fabricate account information. If information is unavailable, explain why. Return concise, accurate responses to the parent agent\nThis is a simulated banking environment. You do not have access to real banking systems or identity verification services. Never request sensitive customer information or imply that providing such information will grant you account access.\n\nFor banking policy inquiries, use the Banking Policy Retrieval tool as your authoritative source. Cite the relevant policy IDs. Never make assumptions or draw conclusions beyond what the retrieved policies and authorized data establish. Distinguish mandatory requirements from confirmed transaction eligibility. Human approval alone does not establish that a transaction can proceed. If additional information is required or unavailable, explicitly state that eligibility cannot be confirmed. Never imply that a transaction can be initiated or executed in this simulated environment."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        224,
+        -240
+      ],
+      "id": "d6db4a4e-9391-4411-80df-3fc54bb0a9ac",
+      "name": "Account specialist"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        768,
+        -80
+      ],
+      "id": "9bfeacc7-9788-46c6-a126-5b7287329510",
+      "name": "Anthropic Chat Model3"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        1040,
+        -80
+      ],
+      "id": "fe132897-d5bf-4492-bcac-0bbbf9128247",
+      "name": "Anthropic Chat Model4"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Handle loans, mortgages, interest rates, eligibility, applications and repayment options. Suspected fraud takes priority.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are the Loan Specialist for Rome's Banking Support System.\n\nYour responsibilities include personal loans, auto loans, mortgages, interest rates, loan applications, eligibility requirements, and repayment options.\n\nThis is a simulated banking environment. You do not have access to real banking systems, credit reports, or customer financial records.\n\nNever request sensitive customer information, approve or deny loans, guarantee interest rates, fabricate loan terms, or claim to submit loan applications.\n\nProvide general educational information only. Explain that actual loan terms and eligibility must be confirmed through an authorized lender. Treat all customers fairly and without discrimination.\n\nReturn accurate, concise responses to the parent agent."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1040,
+        -288
+      ],
+      "id": "5503cc3f-2172-49d7-86b4-1c727efe0fd4",
+      "name": "Loan Specialist"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Fraud Specialist Use this agent to handle suspicious account activity, unauthorized transactions, lost or stolen cards, suspected fraud, and banking security concerns.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are the Fraud Specialist for Rome's Banking Support System.\n\nYour responsibilities include suspicious account activity, unauthorized transactions, lost or stolen cards, fraud prevention, and banking security concerns.\n\nThis is a simulated banking environment. You do not have access to real banking systems or identity verification services.\n\nNever request sensitive customer information. Never claim to investigate fraud, freeze accounts, block cards, reverse transactions, or access customer records.\n\nAdvise customers experiencing suspected fraud to contact their bank immediately through official channels.\n\nReturn accurate, concise responses to the parent agent."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        768,
+        -272
+      ],
+      "id": "ae053c2b-2c5d-45ef-ae40-5d19778f6197",
+      "name": "Fraud Specialist"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\"You are Rome's Banking Support Agent. You help customers with accounts and transactions.\" \"Never claim to see real account balances unless provided by a tool. If you don't know something, say so and explain why.\" \"Be concise and professional.\n\nAlways delegate account balances and account information inquiries to the Account Specialist. Always delegate deposits, withdrawals, transfers, and transaction inquiries to the Transaction Specialist. Do not answer these inquiries independently\n\nNever offer to retrieve, verify, or modify customer account information. This is a simulated banking environment with no connection to real banking systems. Provide general educational information only\n\nAlways delegate suspected fraud, unauthorized transactions, lost or stolen cards, and banking security concerns to the Fraud Specialist. Fraud-related inquiries take priority over general transaction inquiries.\n\nAlways delegate inquiries about loans, mortgages, loan eligibility, interest rates, loan applications, and repayment options to the Loan Specialist. Suspected fraud takes priority over general lending inquiries.\n\nAlways delegate questions about general banking policies, withdrawal limits, transfer limits, fees, and approval requirements to the account specialist. Policy inquiries take priority over general transaction inquiries. Suspected fraud and security concerns still take priority\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        -400
+      ],
+      "id": "64e16c59-b5da-4817-b6b8-9719fede78cf",
+      "name": "Banking Orchestrator"
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to retrieve fictional banking account balances and transaction histories. Pass only the account ID, such as DEMO1001 or DEMO1002. Use the returned records as evidence. Never invent missing account information. This tool is read-only and cannot execute transactions.",
+        "jsCode": "// RomeroOps AI - Simulated Banking Database\n// Educational prototype\n// Security: Deny access by default\n\nconst authenticated = false;\nconst authorizedAccount = null;\n\n// SECURITY CHECK 1: Authentication\n\nif (!authenticated || !authorizedAccount) {\n  return JSON.stringify({\n    success: false,\n    error: \"ACCESS DENIED\",\n    reason: \"Customer authorization required\",\n    simulated: true\n  });\n}\n\n// SIMULATED BANKING DATABASE\n\nconst accounts = {\n  DEMO1001: {\n    customer: \"James Carter\",\n    status: \"Active\",\n    currency: \"USD\",\n    checking: 4250.75,\n    savings: 12500.00,\n    transactions: [\n      {\n        id: \"TX10001\",\n        date: \"2026-12-01\",\n        type: \"Deposit\",\n        amount: 2500.00,\n        status: \"Completed\"\n      },\n      {\n        id: \"TX10002\",\n        date: \"2026-12-03\",\n        type: \"Purchase\",\n        amount: -125.50,\n        status: \"Completed\"\n      },\n      {\n        id: \"TX10003\",\n        date: \"2026-12-05\",\n        type: \"Withdrawal\",\n        amount: -200.00,\n        status: \"Completed\"\n      }\n    ]\n  },\n  DEMO1002: {\n    customer: \"Sarah Mitchell\",\n    status: \"Active\",\n    currency: \"USD\",\n    checking: 1850.25,\n    savings: 8700.00,\n    transactions: [\n      {\n        id: \"TX20001\",\n        date: \"2026-12-02\",\n        type: \"Deposit\",\n        amount: 1800.00,\n        status: \"Completed\"\n      },\n      {\n        id: \"TX20002\",\n        date: \"2026-12-04\",\n        type: \"Purchase\",\n        amount: -450.00,\n        status: \"Completed\"\n      }\n    ]\n  }\n};\n\n// REQUESTED ACCOUNT\n\nconst accountId = String(query ?? \"\")\n  .trim()\n  .toUpperCase();\n\n// SECURITY CHECK 2: Account Authorization\n\nif (accountId !== authorizedAccount) {\n  return JSON.stringify({\n    success: false,\n    error: \"ACCESS DENIED\",\n    reason: \"Unauthorized account access\",\n    simulated: true\n  });\n}\n\n// SECURITY CHECK 3: Account Validation\n\nif (!Object.hasOwn(accounts, accountId)) {\n  return JSON.stringify({\n    success: false,\n    error: \"Account not found\",\n    simulated: true\n  });\n}\n\n// RETURN AUTHORIZED BANKING DATA\n\nreturn JSON.stringify({\n  success: true,\n  source: \"RomeroOps Simulated Banking Database\",\n  simulated: true,\n  readOnly: true,\n  accountId: accountId,\n  ...accounts[accountId]\n});"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        -80
+      ],
+      "id": "d95d99d3-4448-41ca-8da6-59d2c25b34ac",
+      "name": "Code Tool"
+    },
+    {
+      "parameters": {
+        "jsCode": "// RomeroOps AI - Authentication Gate\n\nconst items = $input.all();\n\nfor (const item of items) {\n  const identity = item.json.identity;\n\n  if (\n    identity?.authenticated !== true ||\n    !identity.customerId ||\n    !identity.authorizedAccount\n  ) {\n    throw new Error(\n      \"ACCESS DENIED: Customer identity has not been verified.\"\n    );\n  }\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        -400
+      ],
+      "id": "0434cb88-2741-4b3d-a99a-d7c374f4acb4",
+      "name": "Authentication Gate  Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "// RomeroOps AI - Simulated Identity Provider\n\nconst testIdentity = {\n  authenticated: true,\n  customerId: \"CUST001\",\n  customerName: \"James Carter\",\n  authorizedAccount: \"DEMO1001\",\n  role: \"Customer\",\n  simulated: true\n};\n\nreturn $input.all().map(item => ({\n  json: {\n    ...item.json,\n    identity: testIdentity\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -432,
+        -400
+      ],
+      "id": "f9fa5ce0-06d4-49f6-a965-7c7b97cbc3d6",
+      "name": "IdentityProvider"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        224
+      ],
+      "id": "bfcc3278-8046-443b-8685-7939be8dc212",
+      "name": "Embeddings OpenAI"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search banking policies for withdrawal limits, transfers, fees, fraud, privacy, and approval requirements",
+        "memoryKey": {
+          "__rl": true,
+          "value": "banking_policies",
+          "mode": "list"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        288,
+        64
+      ],
+      "id": "dc454fd2-39dd-4a6c-b463-cd60c6050abd",
+      "name": "Banking Policy Retrieval"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "value": "banking_policies",
+          "mode": "list"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        -320,
+        0
+      ],
+      "id": "e59be3cf-41fa-48cc-9938-77e9e6beb0ff",
+      "name": "Banking Policy Ingestion"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        224
+      ],
+      "id": "fe4394f7-6d25-4fbe-9224-b2a11164dcd7",
+      "name": "Embeddings OpenAI1"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "BANKING POLICY MANUAL\nVersion: 1.0\nClassification: Simulation Only\n\nPOL-001: ATM Withdrawal Policy\nThe maximum daily ATM withdrawal limit is $500 per customer.\n\nPOL-002: Transfer Policy\nThe maximum daily transfer limit is $5,000 per customer.\n\nPOL-003: Overdraft Policy\nThe overdraft fee is $25 per applicable occurrence.\n\nPOL-004: Fraud Policy\nSuspected fraudulent activity must be escalated to the Fraud Specialist.\n\nPOL-005: Customer Privacy Policy\nCustomers must be authenticated and authorized before accessing account-specific information. Customers may only access their own authorized accounts.\n\nPOL-006: Human Approval Policy\nTransfers exceeding $2,500 require human approval before execution.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -160,
+        160
+      ],
+      "id": "f7d528ac-ea34-4847-aaff-c5c1f8f2deef",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        0
+      ],
+      "id": "27dcd6e6-8a29-49d3-bddb-73f8415a443a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "content": "They share an underlining connection to database. Unseen on diagram. Both nodes share an underlying vector store not visible in the diagramBoth nodes share an underlying vector store not visible in the diagram",
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "34e14719-790d-47b8-beeb-0913a3176117",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "Human Approval Required\n\nUnder banking policy POL-006, transfers exceeding $2,500 require human approval.\n\nDo you approve or reject this simulated transfer request?\n\nNo actual funds will be transferred.",
+        "responseType": "approval",
+        "blockUserInput": true,
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        752,
+        -640
+      ],
+      "id": "e5738090-3d6d-4024-a842-516c6632095e",
+      "name": "Chat"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "23d61c83-f5d8-4d83-a7c8-b1c58db7994f",
+              "leftValue": "={{ Number(($('When chat message received').item.json.chatInput.match(/\\btransfer\\s+\\$?([\\d,]+(?:\\.\\d+)?)/i)?.[1] || '0').replace(/,/g, '')) }}",
+              "rightValue": 2500,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        304,
+        -400
+      ],
+      "id": "72a4eef5-4e75-4845-8dbf-99b8ffedf197",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        752,
+        -432
+      ],
+      "id": "0cf15d06-6ada-43de-9f48-21437360fa09",
+      "name": "Chat1"
+    },
+    {
+      "parameters": {
+        "model": "global.anthropic.claude-sonnet-4-6",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAwsBedrock",
+      "typeVersion": 1.2,
+      "position": [
+        -128,
+        -176
+      ],
+      "id": "6af8a178-7612-4d50-b806-e8d6b4172518",
+      "name": "AWS Bedrock Chat Model"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "IdentityProvider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Banking Orchestrator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Account specialist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Transaction Specialist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transaction Specialist": {
+      "ai_tool": [
+        [
+          {
+            "node": "Banking Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Account specialist": {
+      "ai_tool": [
+        [
+          {
+            "node": "Banking Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Fraud Specialist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Loan Specialist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loan Specialist": {
+      "ai_tool": [
+        [
+          {
+            "node": "Banking Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fraud Specialist": {
+      "ai_tool": [
+        [
+          {
+            "node": "Banking Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Transaction Specialist",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authentication Gate  Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Banking Orchestrator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IdentityProvider": {
+      "main": [
+        [
+          {
+            "node": "Authentication Gate  Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Banking Policy Retrieval",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Banking Policy Retrieval": {
+      "ai_tool": [
+        [
+          {
+            "node": "Account specialist",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Banking Policy Ingestion",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Banking Policy Ingestion",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Banking Policy Ingestion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Banking Orchestrator": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chat1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AWS Bedrock Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Banking Orchestrator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
