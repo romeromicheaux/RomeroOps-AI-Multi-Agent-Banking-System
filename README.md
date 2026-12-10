@@ -17,11 +17,15 @@ An educational banking support prototype using n8n, AWS Bedrock, Anthropic Claud
 ```mermaid
 flowchart TD
  U[Chat input] --> I[Simulated identity provider] --> G[Authentication gate] --> O["AI Agent<br/>Banking Orchestrator"]
- B[AWS Bedrock Claude] -. model .-> O
+ B["LLM · AWS Bedrock<br/>Claude Sonnet 4.6"] -. model .-> O
  O -. delegation .-> A["AI Agent<br/>Account Specialist"]
  O -. delegation .-> T["AI Agent<br/>Transaction Specialist"]
  O -. delegation .-> F["AI Agent<br/>Fraud Specialist"]
  O -. delegation .-> L["AI Agent<br/>Loan Specialist"]
+ AM["LLM · Anthropic<br/>Claude Sonnet 5"] -. model .-> A
+ TM["LLM · Anthropic<br/>Claude Sonnet 5"] -. model .-> T
+ FM["LLM · Anthropic<br/>Claude Sonnet 5"] -. model .-> F
+ LM["LLM · Anthropic<br/>Claude Sonnet 5"] -. model .-> L
  A -. retrieval .-> R[Policy vector store]
  T -. read-only tool .-> D[Simulated account database]
  M[Manual policy ingestion] --> R
@@ -38,6 +42,8 @@ flowchart TD
  class I,G,C,H security;
  class O specialist;
  class B orchestrator;
+ classDef llm fill:#79482e,stroke:#f4b28d,color:#fff;
+ class AM,TM,FM,LM llm;
  classDef agent fill:#17558e,stroke:#75c9ff,color:#fff;
  classDef risk fill:#942e49,stroke:#ff9ab0,color:#fff;
  class A,T,L agent;
@@ -45,7 +51,7 @@ flowchart TD
  class R,D,M,E data;
 ```
 
-The system contains five AI agents: one lead Banking Orchestrator AI Agent powered by AWS Bedrock Claude and four domain-specific specialist AI agents for accounts, transactions, fraud and loans. Each specialist uses an Anthropic chat model. Policy ingestion and retrieval share an in-memory vector store.
+The system contains five AI agents: one lead Banking Orchestrator AI Agent powered by AWS Bedrock Claude and four domain-specific specialist AI agents for accounts, transactions, fraud and loans. The orchestrator is configured with Claude Sonnet 4.6 through AWS Bedrock (`global.anthropic.claude-sonnet-4-6`). Each specialist has its own Anthropic chat model node configured as Claude Sonnet 5 (`claude-sonnet-5`). These are the model identifiers in the exported workflow; runtime availability has not been independently verified. Policy ingestion and retrieval share an in-memory vector store.
 
 ## Engineering capabilities
 
