@@ -12,7 +12,13 @@
 
 An educational banking support prototype using n8n, AWS Bedrock, Anthropic Claude, OpenAI embeddings and JavaScript. The 26-node workflow demonstrates agent delegation, RAG, simulated identity checks and human approval.
 
-## Architecture
+## Animated architecture
+
+![Animated banking architecture with simulated data pulses](assets/animated-architecture.svg)
+
+*Illustrative animation, not live telemetry or execution status. Animation support depends on the viewer.*
+
+## Architecture — static technical reference
 
 ```mermaid
 flowchart TD
