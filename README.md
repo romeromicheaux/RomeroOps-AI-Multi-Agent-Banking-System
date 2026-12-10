@@ -26,10 +26,12 @@ flowchart TD
  TM["LLM · Anthropic<br/>Claude Sonnet 5"] -. model .-> T
  FM["LLM · Anthropic<br/>Claude Sonnet 5"] -. model .-> F
  LM["LLM · Anthropic<br/>Claude Sonnet 5"] -. model .-> L
- A -. retrieval .-> R[Policy vector store]
+ A -. RAG retrieval tool .-> R["RAG · Retrieval-Augmented Generation<br/>Banking Policy Retrieval"]
  T -. read-only tool .-> D[Simulated account database]
- M[Manual policy ingestion] --> R
- E[OpenAI embeddings] -.-> R
+ M["Manual policy ingestion<br/>Six fictional banking policies"] --> V["RAG · Policy Ingestion<br/>In-memory vector store"]
+ V -. shared memory key .-> R
+ E["OpenAI Embeddings<br/>Retrieval"] -.-> R
+ E2["OpenAI Embeddings<br/>Ingestion"] -.-> V
  O --> C{Matched transfer amount above 2500?}
  C -->|Yes| H[Human approval prompt]
  C -->|No| S[Chat response]
@@ -48,10 +50,16 @@ flowchart TD
  classDef risk fill:#942e49,stroke:#ff9ab0,color:#fff;
  class A,T,L agent;
  class F risk;
- class R,D,M,E data;
+ class D data;
+ classDef rag fill:#12616e,stroke:#67e8f9,color:#fff;
+ class R,M,V,E,E2 rag;
 ```
 
-The system contains five AI agents: one lead Banking Orchestrator AI Agent powered by AWS Bedrock Claude and four domain-specific specialist AI agents for accounts, transactions, fraud and loans. The orchestrator is configured with Claude Sonnet 4.6 through AWS Bedrock (`global.anthropic.claude-sonnet-4-6`). Each specialist has its own Anthropic chat model node configured as Claude Sonnet 5 (`claude-sonnet-5`). These are the model identifiers in the exported workflow; runtime availability has not been independently verified. Policy ingestion and retrieval share an in-memory vector store.
+The system contains five AI agents: one lead Banking Orchestrator AI Agent powered by AWS Bedrock Claude and four domain-specific specialist AI agents for accounts, transactions, fraud and loans. The orchestrator is configured with Claude Sonnet 4.6 through AWS Bedrock (`global.anthropic.claude-sonnet-4-6`). Each specialist has its own Anthropic chat model node configured as Claude Sonnet 5 (`claude-sonnet-5`). These are the model identifiers in the exported workflow; runtime availability has not been independently verified. 
+
+### RAG — Retrieval-Augmented Generation
+
+The Account Specialist AI Agent uses a banking policy retrieval tool backed by an in-memory vector store (`banking_policies`). A separate manual ingestion path loads six fictional policies. Dedicated OpenAI embedding nodes support ingestion and retrieval. The export does not explicitly specify an embedding model version. The knowledge base covers ATM limits, transfer limits, overdraft fees, fraud escalation, privacy and human approval requirements.
 
 ## Engineering capabilities
 
