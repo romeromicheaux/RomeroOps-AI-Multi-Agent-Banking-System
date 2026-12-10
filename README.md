@@ -16,12 +16,12 @@ An educational banking support prototype using n8n, AWS Bedrock, Anthropic Claud
 
 ```mermaid
 flowchart TD
- U[Chat input] --> I[Simulated identity provider] --> G[Authentication gate] --> O[Lead AI Agent - Banking Orchestrator]
+ U[Chat input] --> I[Simulated identity provider] --> G[Authentication gate] --> O["AI Agent<br/>Banking Orchestrator"]
  B[AWS Bedrock Claude] -. model .-> O
- O -. delegation .-> A[Account Specialist AI Agent]
- O -. delegation .-> T[Transaction Specialist AI Agent]
- O -. delegation .-> F[Fraud Specialist AI Agent]
- O -. delegation .-> L[Loan Specialist AI Agent]
+ O -. delegation .-> A["AI Agent<br/>Account Specialist"]
+ O -. delegation .-> T["AI Agent<br/>Transaction Specialist"]
+ O -. delegation .-> F["AI Agent<br/>Fraud Specialist"]
+ O -. delegation .-> L["AI Agent<br/>Loan Specialist"]
  A -. retrieval .-> R[Policy vector store]
  T -. read-only tool .-> D[Simulated account database]
  M[Manual policy ingestion] --> R
