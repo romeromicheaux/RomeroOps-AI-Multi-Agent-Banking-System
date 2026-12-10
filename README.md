@@ -1,5 +1,13 @@
 # RomeroOps AI | Multi-Agent Banking System
 
+![RomeroOps AI banking project banner](assets/banner.svg)
+
+![AWS Bedrock](https://img.shields.io/badge/AWS%20Bedrock-FF9900?style=for-the-badge) ![n8n](https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge) ![Claude](https://img.shields.io/badge/Claude-B66A45?style=for-the-badge) ![JavaScript](https://img.shields.io/badge/JavaScript-A68B00?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-7048C8?style=for-the-badge)
+
+| Workflow nodes | AI agents | Fictional banking policies |
+| :---: | :---: | :---: |
+| **26** | **5** | **6** |
+
 **Author: Romero Micheaux**
 
 An educational banking support prototype using n8n, AWS Bedrock, Anthropic Claude, OpenAI embeddings and JavaScript. The 26-node workflow demonstrates agent delegation, RAG, simulated identity checks and human approval.
@@ -21,6 +29,16 @@ flowchart TD
  O --> C{Matched transfer amount above 2500?}
  C -->|Yes| H[Human approval prompt]
  C -->|No| S[Chat response]
+ classDef entry fill:#244779,stroke:#75bfff,color:#fff;
+ classDef security fill:#176052,stroke:#5ee0bd,color:#fff;
+ classDef orchestrator fill:#a55d17,stroke:#ffb65c,color:#fff;
+ classDef specialist fill:#49339a,stroke:#b8a5ff,color:#fff;
+ classDef data fill:#174b65,stroke:#75c9ff,color:#fff;
+ class U,S entry;
+ class I,G,C,H security;
+ class O,B orchestrator;
+ class A,T,F,L specialist;
+ class R,D,M,E data;
 ```
 
 Each specialist uses an Anthropic chat model. Policy ingestion and retrieval share an in-memory vector store.
