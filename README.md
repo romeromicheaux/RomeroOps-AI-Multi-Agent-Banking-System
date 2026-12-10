@@ -16,12 +16,12 @@ An educational banking support prototype using n8n, AWS Bedrock, Anthropic Claud
 
 ```mermaid
 flowchart TD
- U[Chat input] --> I[Simulated identity provider] --> G[Authentication gate] --> O[Banking orchestrator]
+ U[Chat input] --> I[Simulated identity provider] --> G[Authentication gate] --> O[Lead AI Agent - Banking Orchestrator]
  B[AWS Bedrock Claude] -. model .-> O
- O -. delegation .-> A[Account specialist]
- O -. delegation .-> T[Transaction specialist]
- O -. delegation .-> F[Fraud specialist]
- O -. delegation .-> L[Loan specialist]
+ O -. delegation .-> A[Account Specialist AI Agent]
+ O -. delegation .-> T[Transaction Specialist AI Agent]
+ O -. delegation .-> F[Fraud Specialist AI Agent]
+ O -. delegation .-> L[Loan Specialist AI Agent]
  A -. retrieval .-> R[Policy vector store]
  T -. read-only tool .-> D[Simulated account database]
  M[Manual policy ingestion] --> R
@@ -36,12 +36,16 @@ flowchart TD
  classDef data fill:#174b65,stroke:#75c9ff,color:#fff;
  class U,S entry;
  class I,G,C,H security;
- class O,B orchestrator;
- class A,T,F,L specialist;
+ class O specialist;
+ class B orchestrator;
+ classDef agent fill:#17558e,stroke:#75c9ff,color:#fff;
+ classDef risk fill:#942e49,stroke:#ff9ab0,color:#fff;
+ class A,T,L agent;
+ class F risk;
  class R,D,M,E data;
 ```
 
-Each specialist uses an Anthropic chat model. Policy ingestion and retrieval share an in-memory vector store.
+The system contains five AI agents: one lead Banking Orchestrator AI Agent powered by AWS Bedrock Claude and four domain-specific specialist AI agents for accounts, transactions, fraud and loans. Each specialist uses an Anthropic chat model. Policy ingestion and retrieval share an in-memory vector store.
 
 ## Engineering capabilities
 
